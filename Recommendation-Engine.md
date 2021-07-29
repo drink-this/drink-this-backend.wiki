@@ -19,8 +19,6 @@
 
 ##### get the similarities for the user requesting the recommendation (and make it into a DataFrame)
 
-`max = similar.loc['Max'].sort_values(0,ascending=true)[1..5] #here, Max is replacing our USER_ID for the user requesting the rec`
-
-##### max = similar.loc['Max'].sort_values(0,ascending=false)[1..5] #here, Max is replacing our USER_ID for the user requesting the rec
+`max = similar.loc['Max'].sort_values(0,ascending=true)[1..5]` #here, Max is replacing our USER_ID for the user requesting the rec
 
 `df_max = Pandas.DataFrame.new(data=max, index=df.index)`
