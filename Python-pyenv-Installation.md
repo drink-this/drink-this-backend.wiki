@@ -14,9 +14,9 @@ In command line interface (CLI), install the following to local:
 
 `brew install pyenv`
 
-`pyenv install 3.9.6`
+`env PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 3.9.6`
 
-`pyenv local 3.9.6`
+`pyenv local 3.9.6` or `pyenv global 3.9.6`
 
 Type in `pyenv versions` in the CLI to check the python version:
 
