@@ -14,7 +14,7 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
 - https://readysteadycode.com/howto-execute-python-code-with-ruby
 - https://github.com/maxhumber/BRE/blob/master/distance.ipynb
 
-## Walkthrough
+## Algorithm Walkthrough
 
 ### Convert the data to a DataFrame, set the name as an index, and make nil values into 0s
 
