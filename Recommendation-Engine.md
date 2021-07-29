@@ -27,5 +27,5 @@ Install the following gems to obtain python libraries:
 
 `python3 -m pip install sklearn`
 
-
+Finally, `bundle install` in the CLI.
 
