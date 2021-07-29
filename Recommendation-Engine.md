@@ -14,8 +14,6 @@
 
 ##### making the array of euclidean distances into a new DataFrame (pairwise, so the columns and rows are both users)
 
-<img width="442" alt="recommendation" src="https://user-images.githubusercontent.com/26797256/127513328-02f0c0ca-e0ff-4ec5-b2ae-cffe62e0e57e.png">
-
 `similar = Pandas.DataFrame.new(data=euclidean, index=df.index,columns=df.index)`
 
 
@@ -61,3 +59,5 @@
 ##### Make the final (best) recommendation
 
 `recommendation = empty[empty.weightedAvgRecScore == empty.weightedAvgRecScore.max()]`
+
+<img width="442" alt="recommendation" src="https://user-images.githubusercontent.com/26797256/127513328-02f0c0ca-e0ff-4ec5-b2ae-cffe62e0e57e.png">
