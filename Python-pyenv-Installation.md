@@ -3,7 +3,9 @@
 ### Gems Installed
 
 `gem 'pycall`
+
 `gem 'numpy'`
+
 `gem 'pandas'`
 
 In command line interface (CLI), install the following to local:
