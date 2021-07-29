@@ -19,6 +19,7 @@ In command line interface (CLI), install the following to local:
 `pyenv local 3.9.6`
 
 Type in `pyenv versions` in the CLI to check the python version:
+
 => * 3.9.6 (set by...)
 
 Install the following gems to obtain python libraries:
