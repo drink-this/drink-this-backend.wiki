@@ -4,8 +4,28 @@
 
 `gem 'pycall`
 `gem 'numpy'`
-`gem `pandas'`
+`gem 'pandas'`
 
-## About the Engine
+In command line interface (CLI), install the following to local:
+
+`brew install update`
+
+`brew install pyenv`
+
+`pyenv install 3.9.6`
+
+`pyenv local 3.9.6`
+
+Type in `pyenv versions` in the CLI to check the python version:
+=> * 3.9.6 (set by...)
+
+Install the following gems to obtain python libraries:
+
+`python3 -m pip install numpy`
+
+`python3 -m pip install pandas`
+
+`python3 -m pip install sklearn`
+
 
 
