@@ -12,6 +12,7 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
 - https://github.com/mrkn/pycall.rb
 - https://www.practicalai.io/using-scikit-learn-machine-learning-library-in-ruby-using-pycall/
 - https://readysteadycode.com/howto-execute-python-code-with-ruby
+- https://github.com/maxhumber/BRE/blob/master/distance.ipynb
 
 ## Walkthrough
 
