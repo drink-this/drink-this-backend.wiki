@@ -13,39 +13,56 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
 - https://www.practicalai.io/using-scikit-learn-machine-learning-library-in-ruby-using-pycall/
 - https://readysteadycode.com/howto-execute-python-code-with-ruby
 
-##### Make the data into a DataFrame, set the name as an index, and make nil values into 0s
+## Walkthrough
+
+##### Convert the data to a DataFrame, set the name as an index, and make nil values into 0s
 
 `csv_data = Pandas.read_csv("./db/data/cocktail_ratings.csv") #replace with our ratings data`
 
 `df = csv_data.set_index('name').fillna(0) #will be user_id instead of name`
 
-<img width="1003" alt="initial_data_frame" src="https://user-images.githubusercontent.com/26797256/127552653-f7f63365-e152-473b-a386-4be36c59a4c9.png">
+<figure>
+  <img width="1003" alt="initial_data_frame" src="https://user-images.githubusercontent.com/26797256/127552653-f7f63365-e152-473b-a386-4be36c59a4c9.png">
+  <figcaption>The initial DataFrame</figcaption>
+</figure>
 
 ##### Get the euclidean distances between the vector and itself, pairwise
 
 `euclidean = Numpy.round(sklearn.metrics.pairwise.euclidean_distances(df,df),2)`
 
-<img width="707" alt="euclidean_distances" src="https://user-images.githubusercontent.com/26797256/127513700-48fc7c3c-dadd-4f52-aa56-1b529658c684.png">
+<figure>
+  <img width="707" alt="euclidean_distances" src="https://user-images.githubusercontent.com/26797256/127513700-48fc7c3c-dadd-4f52-aa56-1b529658c684.png">
+  <figcaption>Matrix of euclidean distances</figcaption>
+</figure>
 
-##### making the array of euclidean distances into a new DataFrame (pairwise, so the columns and rows are both users)
+##### Make the array of euclidean distances into a new DataFrame (pairwise, so the columns and rows are both users)
 
 `similar = Pandas.DataFrame.new(data=euclidean, index=df.index,columns=df.index)`
 
-<img width="766" alt="comparison_of_euclidean_distances_by_user" src="https://user-images.githubusercontent.com/26797256/127513717-127537f6-e7ab-42e2-96cf-1979f4d5fa32.png">
+<figure>
+  <img width="766" alt="comparison_of_euclidean_distances_by_user" src="https://user-images.githubusercontent.com/26797256/127513717-127537f6-e7ab-42e2-96cf-1979f4d5fa32.png">
+  <figcaption>As you can see, the distance between each user and themself is 0.0, whereas other users show different distances</figcaption>
+</figure>
 
-##### get the similarities for the user requesting the recommendation (and make it into a DataFrame)
+##### Get the similarities between user requesting the recommendation and each other user (and make it into a DataFrame)
 
 `max = similar.loc['Max'].sort_values(0,ascending=true)[1..5]` #here, Max is replacing our USER_ID for the user requesting the rec
 
 `df_max = Pandas.DataFrame.new(data=max, index=df.index)`
 
-<img width="425" alt="comparisons_of_user_to_max" src="https://user-images.githubusercontent.com/26797256/127513745-0014182b-5b7a-47b2-a728-b62d33ef740a.png">
+<figure>
+  <img width="425" alt="comparisons_of_user_to_max" src="https://user-images.githubusercontent.com/26797256/127513745-0014182b-5b7a-47b2-a728-b62d33ef740a.png">
+  <figcaption>Distance from each user to the requester</figcaption>
+</figure>
 
-##### prepping the cocktail data to merge with the user similarity data
+##### Prep the cocktail data to merge with the user similarity data
 
 `pivoted = Pandas.melt(df.reset_index(),id_vars='name',value_vars=df.keys)`
 
-<img width="452" alt="pivoted_data" src="https://user-images.githubusercontent.com/26797256/127513685-4d8062f2-c190-4189-9d68-72b2a0e0e3f9.png">
+<figure>
+  <img width="452" alt="pivoted_data" src="https://user-images.githubusercontent.com/26797256/127513685-4d8062f2-c190-4189-9d68-72b2a0e0e3f9.png">
+  <figcaption>Cocktail rating data pivoted into rows</figcaption>
+</figure>
 
 ##### scraping out 0 (nil) ratings and merging similarity data with cocktail data
 
