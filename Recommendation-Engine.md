@@ -6,11 +6,11 @@
 
 `df = csv_data.set_index('name').fillna(0) #will be user_id instead of name`
 
+<img width="1003" alt="initial_data_frame" src="https://user-images.githubusercontent.com/26797256/127552653-f7f63365-e152-473b-a386-4be36c59a4c9.png">
 
 ##### Get the euclidean distances between the vector and itself, pairwise
 
 `euclidean = Numpy.round(sklearn.metrics.pairwise.euclidean_distances(df,df),2)`
-
 
 <img width="707" alt="euclidean_distances" src="https://user-images.githubusercontent.com/26797256/127513700-48fc7c3c-dadd-4f52-aa56-1b529658c684.png">
 
@@ -50,20 +50,31 @@
 
 `similarity_weighted = total.groupby('variable').sum()[['Max','weightedRating']]`
 
+<img width="485" alt="weighted_ratings" src="https://user-images.githubusercontent.com/26797256/127552208-92e28e08-e572-49bb-83b2-3ba0a48138be.png">
+
 ##### Removing drinks user has already rated
 
 `max_pivot = pivoted[pivoted.name == 'Max'] # won't be 'Max', will be user_id (current_user.id?)`
 
+
+<img width="398" alt="max_pivot" src="https://user-images.githubusercontent.com/26797256/127552341-110c4cd6-7811-484a-bb1d-7649e88c9bf5.png">
+
 `reset_sw = similarity_weighted.reset_index()`
+
+<img width="403" alt="reset_sw" src="https://user-images.githubusercontent.com/26797256/127552346-622a660b-c48d-4a8a-8135-36e2cb94518c.png">
 
 `unknown_to_user = reset_sw.merge(max_pivot).set_index('variable')`
 
 `unknown_to_user = unknown_to_user[unknown_to_user.value == 0]`
 
+<img width="455" alt="unknown_to_user" src="https://user-images.githubusercontent.com/26797256/127552350-417188fd-8c98-461d-ade7-907bae7cc09b.png">
+
 ##### Finishing created the weighted avg adjusted euclid distance
 
 `empty = Pandas.DataFrame.new()`
 `empty['weightedAvgRecScore'] = unknown_to_user['Max']/unknown_to_user['weightedRating']`
+
+<img width="403" alt="empty" src="https://user-images.githubusercontent.com/26797256/127552336-0c6ea008-5c5d-4129-b0a4-c14bd43905f7.png">
 
 ##### Make the final (best) recommendation
 
