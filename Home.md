@@ -8,6 +8,8 @@ Python is generally the go-to language to abstract the vast libraries of formula
 
 This backend application leverages data science concepts derived from various websites that helped empower the algorithm for the recommender system:
 
+https://github.com/maxhumber/BRE/blob/master/distance.ipynb
+
 https://medium.com/swlh/how-to-build-simple-recommender-systems-in-python-647e5bcd78bd
 
 ### OAuth with Google
