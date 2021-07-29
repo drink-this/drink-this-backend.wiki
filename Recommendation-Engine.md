@@ -15,7 +15,7 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
 
 ## Walkthrough
 
-##### Convert the data to a DataFrame, set the name as an index, and make nil values into 0s
+### Convert the data to a DataFrame, set the name as an index, and make nil values into 0s
 
 `csv_data = Pandas.read_csv("./db/data/cocktail_ratings.csv") #replace with our ratings data`
 
@@ -26,7 +26,7 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
   <figcaption>The initial DataFrame</figcaption>
 </figure>
 
-##### Get the euclidean distances between the vector and itself, pairwise
+### Get the euclidean distances between the vector and itself, pairwise
 
 `euclidean = Numpy.round(sklearn.metrics.pairwise.euclidean_distances(df,df),2)`
 
@@ -35,7 +35,7 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
   <figcaption>Matrix of euclidean distances</figcaption>
 </figure>
 
-##### Make the array of euclidean distances into a new DataFrame (pairwise, so the columns and rows are both users)
+### Make the array of euclidean distances into a new DataFrame (pairwise, so the columns and rows are both users)
 
 `similar = Pandas.DataFrame.new(data=euclidean, index=df.index,columns=df.index)`
 
@@ -44,7 +44,7 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
   <figcaption>As you can see, the distance between each user and themself is 0.0, whereas other users show different distances</figcaption>
 </figure>
 
-##### Get the similarities between user requesting the recommendation and each other user (and make it into a DataFrame)
+### Get the distances between user requesting the recommendation and each other user (and make it into a DataFrame)
 
 `max = similar.loc['Max'].sort_values(0,ascending=true)[1..5]` #here, Max is replacing our USER_ID for the user requesting the rec
 
@@ -55,7 +55,7 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
   <figcaption>Distance from each user to the requester</figcaption>
 </figure>
 
-##### Prep the cocktail data to merge with the user similarity data
+### Prep the cocktail data to merge with the user distances ((dis)similarity) data
 
 `pivoted = Pandas.melt(df.reset_index(),id_vars='name',value_vars=df.keys)`
 
@@ -64,17 +64,22 @@ We chose to use Euclidean Distance, but it's not the only measure that we could 
   <figcaption>Cocktail rating data pivoted into rows</figcaption>
 </figure>
 
-##### scraping out 0 (nil) ratings and merging similarity data with cocktail data
+### Scrape out 0s, which are non-existent ratings and merging distance data with cocktail data
 
 `scraped_pivot = pivoted[pivoted.value != 0]`
 
 `total = df_max.reset_index().merge(scraped_pivot).dropna()`
 
-<img width="558" alt="merged_cocktail_and_user_data" src="https://user-images.githubusercontent.com/26797256/127513731-d8e343e1-7a1e-4d99-aeb6-be55c1ed1256.png">
-
-##### creating a comparison metric (weighted rating) based on euclidean distance (ed_adjusted * rating)
+### Create a comparison metric (weighted rating) based on euclidean distance (ed_adjusted * rating)
 
 `total['weightedRating']=(1 / total['Max']+1)*total['value']`
+
+Note: We are taking the distance and taking its inverse (dividing by one) because SMALLER distances equal MORE similarity, but we need to get a LARGER number for MORE similarity. Then, we add 1 to the denominator to avoid division by 0 and also to make the highest level of similarity equal to 1. [Here is a post](https://stats.stackexchange.com/questions/53068/euclidean-distance-score-and-similarity) where one of the comments explains this quite well. 
+
+<figure>
+  <img width="558" alt="merged_cocktail_and_user_data" src="https://user-images.githubusercontent.com/26797256/127513731-d8e343e1-7a1e-4d99-aeb6-be55c1ed1256.png">
+  <figcaption>Weighted rating shows the rating multiplied by the distance from the requester</figcaption>
+</figure>
 
 ##### Adding up the similarities by drink and aggregating the data
 
