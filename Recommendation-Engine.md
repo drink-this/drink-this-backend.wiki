@@ -1,5 +1,18 @@
 ## About the Engine
 
+The recommendation engine is a memory-based approach to collaborative filtering that uses euclidean distance to compare user data. [This article](https://builtin.com/data-science/recommender-systems) has a ok primer if you scroll down to the section on Collaborative Filtering and [this other article](https://medium.com/swlh/how-to-build-simple-recommender-systems-in-python-647e5bcd78bd) has some great descriptions/comparisons with content-based filtering. Basically, collaborative filtering means that we are comparing the user who requests the recommendation to other users, finding people with similar patterns in ratings, then returning our requester a drink that those similar to them have rated highly. 
+
+This is considered a memory based approach, as opposed to a model based approach. [This article](https://towardsdatascience.com/various-implementations-of-collaborative-filtering-100385c6dfe0) does a good job explaining the difference between the two, which will also help you understand why we're not using training data, etc. 
+
+We chose to use Euclidean Distance, but it's not the only measure that we could have used to determine similarity between users. [This article](https://medium.com/@mark.rethana/building-a-song-recommendation-system-using-cosine-similarity-and-euclidian-distance-748fdfc832fd) has a good explainer on euclidean distance, as well as cosine similarity, which was the other measure that we considered using. 
+
+## Super Important Resources For Building This
+
+- https://medium.com/swlh/how-to-build-simple-recommender-systems-in-python-647e5bcd78bd
+- https://github.com/mrkn/pycall.rb
+- https://www.practicalai.io/using-scikit-learn-machine-learning-library-in-ruby-using-pycall/
+- https://readysteadycode.com/howto-execute-python-code-with-ruby
+
 ##### Make the data into a DataFrame, set the name as an index, and make nil values into 0s
 
 `csv_data = Pandas.read_csv("./db/data/cocktail_ratings.csv") #replace with our ratings data`
