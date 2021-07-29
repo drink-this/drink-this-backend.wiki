@@ -24,14 +24,34 @@
 `df_max = Pandas.DataFrame.new(data=max, index=df.index)`
 
 ##### prepping the cocktail data to merge with the user similarity data
-pivoted = Pandas.melt(df.reset_index(),id_vars='name',value_vars=df.keys)
+
+`pivoted = Pandas.melt(df.reset_index(),id_vars='name',value_vars=df.keys)`
 
 ##### scraping out 0 (nil) ratings and merging similarity data with cocktail data
-scraped_pivot = pivoted[pivoted.value != 0]
-total = df_max.reset_index().merge(scraped_pivot).dropna()
+
+`scraped_pivot = pivoted[pivoted.value != 0]`
+
+`total = df_max.reset_index().merge(scraped_pivot).dropna()`
 
 ##### creating a comparison metric (weighted rating) based on euclidean distance (ed_adjusted * rating)
-total['weightedRating']=(1 / total['Max']+1)*total['value']
+
+`total['weightedRating']=(1 / total['Max']+1)*total['value']`
 
 ##### Adding up the similarities by drink and aggregating the data
-similarity_weighted = total.groupby('variable').sum()[['Max','weightedRating']]
+
+`similarity_weighted = total.groupby('variable').sum()[['Max','weightedRating']]`
+
+##### Removing drinks user has already rated
+
+`max_pivot = pivoted[pivoted.name == 'Max'] # won't be 'Max', will be user_id (current_user.id?)`
+
+`reset_sw = similarity_weighted.reset_index()`
+
+`unknown_to_user = reset_sw.merge(max_pivot).set_index('variable')`
+
+`unknown_to_user = unknown_to_user[unknown_to_user.value == 0]`
+
+##### Finishing created the weighted avg adjusted euclid distance
+
+`empty = Pandas.DataFrame.new()`
+`empty['weightedAvgRecScore'] = unknown_to_user['Max']/unknown_to_user['weightedRating']`
