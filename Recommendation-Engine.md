@@ -55,3 +55,7 @@
 
 `empty = Pandas.DataFrame.new()`
 `empty['weightedAvgRecScore'] = unknown_to_user['Max']/unknown_to_user['weightedRating']`
+
+##### Make the final (best) recommendation
+
+`recommendation = empty[empty.weightedAvgRecScore == empty.weightedAvgRecScore.max()]`
