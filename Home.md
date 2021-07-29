@@ -1,6 +1,6 @@
 # Welcome to the drink-this-backend wiki!
 
-### Description
+### General Description
 The back-end of the Drink This application is built on a recommender system. It is designed as a collaborative filtering algorithm to capture similarities in 'likeness' of a product among users. Think Netflix, but instead of movies, cocktails are the products. When a user (user one) has rated several cocktails, but have not rated a particular one (for instance a Whisky Sour), and other users (user two and three) have similar tastes and have rated that particular cocktail (in this case, a Whisky Sour) fairly high (ie, five stars), then that cocktail will be recommended to user one.
 
 In contrast to collaborative filtering, product-based (or content-based) filtering tries to figure out a particular user's favorite aspects of a product (or products) and recommend based on the attributes of the product(s). This backend application enables the collaborative filtering strategy to obtain a more accurate recommendation algorithm based on user preferences. 
