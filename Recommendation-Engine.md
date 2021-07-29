@@ -22,3 +22,16 @@
 `max = similar.loc['Max'].sort_values(0,ascending=true)[1..5]` #here, Max is replacing our USER_ID for the user requesting the rec
 
 `df_max = Pandas.DataFrame.new(data=max, index=df.index)`
+
+##### prepping the cocktail data to merge with the user similarity data
+pivoted = Pandas.melt(df.reset_index(),id_vars='name',value_vars=df.keys)
+
+##### scraping out 0 (nil) ratings and merging similarity data with cocktail data
+scraped_pivot = pivoted[pivoted.value != 0]
+total = df_max.reset_index().merge(scraped_pivot).dropna()
+
+##### creating a comparison metric (weighted rating) based on euclidean distance (ed_adjusted * rating)
+total['weightedRating']=(1 / total['Max']+1)*total['value']
+
+##### Adding up the similarities by drink and aggregating the data
+similarity_weighted = total.groupby('variable').sum()[['Max','weightedRating']]
